@@ -15,6 +15,7 @@ function normalizeMlPublication(value) {
     .replace(/[^A-Z0-9]/g, '');
 }
 
+/*12-12-2026, RECONOCIMIENTO CÓDIGOS CON LETRAS*/
 function normalizePackSku(value) {
   return String(value || '')
     .toUpperCase()
@@ -97,6 +98,7 @@ async function loadStockMlConfigFromConfig() {
     const maxMlRaw = maxMlCol ? r[maxMlCol] : r[Object.keys(r)[1]];
     const unitsRaw = unitsCol ? r[unitsCol] : r[Object.keys(r)[2]];
 
+    /*12-12-2026, RECONOCIMIENTO CÓDIGOS CON LETRAS*/
     //const pub = normalizeMlPublication(pubRaw);
     const pub = normalizePackSku(pubRaw);
     const maxMl = toNumber(maxMlRaw) || 2;   // 👈 default 2 si vacío
@@ -157,6 +159,7 @@ async function loadVariantesValidarFromConfig() {
 
         const pub = normalizeMlPublication(r[0]);
         //const sku = normalizeMlPublication(r[1]);
+        /*12-12-2026, RECONOCIMIENTO CÓDIGOS CON LETRAS*/
         const sku = normalizePackSku(r[1])
 
         if (!pub || !sku) return;
