@@ -15,6 +15,16 @@ function normalizeMlPublication(value) {
     .replace(/[^A-Z0-9]/g, '');
 }
 
+function normalizePackSku(value) {
+  return String(value || '')
+    .toUpperCase()
+    .replace(/\u00A0/g, '')
+    .replace(/\s+/g, '')
+    .replace(/^MLC/, '')
+    .replace(/[^A-Z0-9]/g, '')
+    .trim();
+}
+
 // === Normalización de headers (sin acentos) ===
 function normalizeHeader(header) {
   return String(header || '')
@@ -87,7 +97,8 @@ async function loadStockMlConfigFromConfig() {
     const maxMlRaw = maxMlCol ? r[maxMlCol] : r[Object.keys(r)[1]];
     const unitsRaw = unitsCol ? r[unitsCol] : r[Object.keys(r)[2]];
 
-    const pub = normalizeMlPublication(pubRaw);
+    //const pub = normalizeMlPublication(pubRaw);
+    const pub = normalizePackSku(pubRaw);
     const maxMl = toNumber(maxMlRaw) || 2;   // 👈 default 2 si vacío
     const units = toNumber(unitsRaw) || 1;   // 👈 default 1 si vacío
 
@@ -145,7 +156,8 @@ async function loadVariantesValidarFromConfig() {
       rows.forEach(r => {
 
         const pub = normalizeMlPublication(r[0]);
-        const sku = normalizeMlPublication(r[1]);
+        //const sku = normalizeMlPublication(r[1]);
+        const sku = normalizePackSku(r[1])
 
         if (!pub || !sku) return;
 
