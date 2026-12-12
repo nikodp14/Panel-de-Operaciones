@@ -63,6 +63,15 @@ function normalizeMlPublication(value) {
     .trim();
 }
 
+/*12-12-2026, RECONOCIMIENTO CÓDIGOS CON LETRAS*/
+function normalizePackSku(value) {
+  return String(value || '')
+    .toUpperCase()
+    .replace(/^MLC/, '')
+    .replace(/[^A-Z0-9]/g, '')
+    .trim();
+}
+
 function validarExcelPublicacionesML(rows) {
   // En tu export de ML, los encabezados reales están en la fila 3 (index 2)
   const headerRow = rows[2] || [];
@@ -120,7 +129,9 @@ async function loadOmitidosFromConfig() {
       rows.forEach(r => {
 
         const pub = normalizeMlPublication(r[0]);
-        const sku = normalizeMlPublication(r[1]);
+        //const sku = normalizeMlPublication(r[1]);
+        /*12-12-2026, RECONOCIMIENTO CÓDIGOS CON LETRAS*/
+        const sku = normalizePackSku(r[1]);
 
         //console.log(pub, sku);
 
@@ -677,6 +688,8 @@ function buildObservations(odooRows, mlRows, omitidosSet = new Set(), stockMlCon
       barcode: normalizeBarcode(row[odooBarcodeCol]),
       //cambio lectura referencia interna
       default_code: normalizeBarcode(row[odooDefaultCodeCol]),
+      /*12-12-2026, RECONOCIMIENTO CÓDIGOS CON LETRAS*/
+      default_code_raw: String(row[odooDefaultCodeCol] || ''),
       variant: normalizeVariantColor(row[odooVariantCol]),
       name: normalizeVariantColor(row[odooNameCol] || ''),
       stock: Math.max(0, toNumber(row[odooStockCol])),
@@ -809,13 +822,31 @@ function buildObservations(odooRows, mlRows, omitidosSet = new Set(), stockMlCon
           extractBaseCodes(o.barcode).some(code => code.includes(sku))
         );*/
 
-        const odooMatch = odooNormalized.filter((o) => {
+        /*const odooMatch = odooNormalized.filter((o) => {
           const barcodeCodes = extractBaseCodes(o.barcode || '');
           const defaultCodes = extractBaseCodes(o.default_code || '');
           
           return [...barcodeCodes, ...defaultCodes].some(code =>
             code.includes(sku)
           );
+        });*/
+
+        /*12-12-2026, RECONOCIMIENTO CÓDIGOS CON LETRAS*/
+        const skuNormalizado = normalizePackSku(sku);
+
+        const odooMatch = odooNormalized.filter(o => {
+
+          const referencias = [
+            o.barcode,
+            o.default_code,
+            o.default_code_raw,
+            o.name
+          ];
+
+          return referencias.some(valor =>
+            normalizePackSku(valor).includes(skuNormalizado)
+          );
+
         });
 
         if (!odooMatch.length) {
