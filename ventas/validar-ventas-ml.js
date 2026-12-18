@@ -2653,6 +2653,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (mostrarVariante) {
           variante = variante.replace(/color:/i, '').trim();
+          variante = variante.replace('| Lado : Ambos lados', '').trim();
         }
 
         const mostrarInfoProducto = true; // siempre que la fila exista, mostrar el producto
