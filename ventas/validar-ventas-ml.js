@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
           : codigo;
 
       const ubicaciones =
-        getUbicacionesPorCodigo(codigo);
+        getUbicacionesPorCodigo(codigo).filter(u => u.cantidad > 0);
 
       const ubicacion =
         ubicaciones
@@ -4003,7 +4003,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } else {
 
-          const ubicaciones = getUbicacionesPorCodigo(codigo);
+          const ubicaciones = getUbicacionesPorCodigo(codigo).filter(u => u.cantidad > 0);
           const multi = ubicaciones.length > 1;
 
           if (multi) {

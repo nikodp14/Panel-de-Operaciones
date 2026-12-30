@@ -4616,7 +4616,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         tr.dataset.orden = venta.referencia;
 
-        const ubicaciones = getUbicacionesPorCodigo(codigo);
+        const ubicaciones = getUbicacionesPorCodigo(codigo).filter(u => u.cantidad > 0);
         const multi = ubicaciones.length > 1;
 
         if (multi) {
