@@ -2856,7 +2856,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
               const codigoFinal = codigoEquivalente || codigoEfectivo;
 
-              const ubicaciones = getUbicacionesPorCodigo(codigoFinal);
+              const ubicaciones = getUbicacionesPorCodigo(codigoFinal).filter(u => u.cantidad > 0);
 
               if (!ubicaciones.length) return '—';
 
@@ -3070,7 +3070,7 @@ document.addEventListener('DOMContentLoaded', () => {
               const codigoFinal =
                 normCodigo(item.codigoPersistido || '');
 
-              const ubicaciones = getUbicacionesPorCodigo(codigoFinal);
+              const ubicaciones = getUbicacionesPorCodigo(codigoFinal).filter(u => u.cantidad > 0);
 
               if (!ubicaciones.length) return '—';
 
@@ -3228,7 +3228,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const ubicaciones =
         variante
-          ? getUbicacionesPorCodigo(variante.barcode)
+          ? getUbicacionesPorCodigo(variante.barcode).filter(u => u.cantidad > 0)
           : [];/***/
 
       if (!ubicaciones.length) {

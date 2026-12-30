@@ -2971,7 +2971,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <td class="ubicaciones-col">
             ${(() => {
 
-              const ubicaciones = getUbicacionesPorCodigo(codigoEfectivo);
+              const ubicaciones = getUbicacionesPorCodigo(codigoEfectivo).filter(u => u.cantidad > 0);
 
               if (!ubicaciones.length) return '—';
 
@@ -3311,7 +3311,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <td class="ubicaciones-col">
             ${(() => {
 
-              const ubicaciones = getUbicacionesPorCodigo(codigoEfectivo);
+              const ubicaciones = getUbicacionesPorCodigo(codigoEfectivo).filter(u => u.cantidad > 0);
 
               if (!ubicaciones.length) return '—';
 
@@ -3651,7 +3651,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <td class="ubicaciones-col">
             ${(() => {
 
-              const ubicaciones = getUbicacionesPorCodigo(codigoEfectivo);
+              const ubicaciones = getUbicacionesPorCodigo(codigoEfectivo).filter(u => u.cantidad > 0);
 
               if (!ubicaciones.length) return '—';
 
@@ -3860,7 +3860,7 @@ document.addEventListener('DOMContentLoaded', () => {
               const codigoFinal =
                 normCodigo(item.codigoPersistido || '');
 
-              const ubicaciones = getUbicacionesPorCodigo(codigoFinal);
+              const ubicaciones = getUbicacionesPorCodigo(codigoFinal).filter(u => u.cantidad > 0);
 
               if (!ubicaciones.length) return '—';
 

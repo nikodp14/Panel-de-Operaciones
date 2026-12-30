@@ -1137,7 +1137,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function renderUbicaciones(tr, code){
 
-    const ubic = getUbicacionesPorCodigo(code);
+    const ubic = getUbicacionesPorCodigo(code).filter(u => u.cantidad > 0);
 
     tr.querySelector(".ubicaciones-col").innerHTML =
       ubic.length
